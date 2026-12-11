@@ -43,4 +43,22 @@ def part_one():
             distinct_vals.add(num)
     print(sum(distinct_vals))
 
-part_one()
+
+def part_two():
+    old_vals = set([0])
+    all_vals = set([0])
+    while True:
+        new_vals = set()
+        for input in old_vals:
+            for button in BUTTONS:
+                output = apply_button(button, input)
+                if output not in all_vals and output < 10000:
+                    all_vals.add(output)
+                    new_vals.add(output)
+        print(all_vals)
+        if len(new_vals) == 0:
+            break
+        old_vals = new_vals
+    print(sum(all_vals))
+
+part_two()
